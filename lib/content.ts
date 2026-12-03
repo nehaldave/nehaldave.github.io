@@ -1,6 +1,7 @@
 import {
   Boxes,
   Bot,
+  Sparkles,
   CheckCircle2,
   Code2,
   Database,
@@ -118,7 +119,7 @@ export const skills = [
   {
     title: "AI-Assisted Development",
     icon: Bot,
-    items: ["Claude Code", "Cursor", "GitHub Copilot", "ChatGPT", "Agentic Workflows", "AI Code Review"]
+    items: ["Claude Code", "Claude API", "Cursor", "GitHub Copilot", "ChatGPT", "Agentic Workflows", "AI Code Review"]
   }
 ];
 
@@ -153,6 +154,22 @@ export const projects: Project[] = [
     technologies: ["Node.js", "TypeScript", "RabbitMQ", "PostgreSQL", "Redis", "Docker", "Jest", "GitHub Actions"],
     metrics: ["Transactional outbox", "Retries + dead-letter queues", "E2E-tested in CI"],
     links: [{ label: "View code on GitHub", href: "https://github.com/nehaldave/event-driven-orders" }]
+  },
+  {
+    title: "job-match-agent",
+    tag: "Open source · AI engineering",
+    icon: Sparkles,
+    problem:
+      "LLMs are great at reading messy job posts and writing cover notes, but they embellish: a note can quietly claim a skill or a year of experience the candidate does not have.",
+    decisions:
+      "Claude does the language work (structured extraction through a forced tool call validated with Zod, then the cover note); plain TypeScript does the scoring and a grounding check that verifies every skill, year and percentage against the profile.",
+    challenges:
+      "Keeping the model honest without hiding failures: a failing draft gets one retry with the exact problems listed, and anything still wrong is flagged for review. Job posts are treated as untrusted input to resist prompt injection.",
+    outcome:
+      "A CLI that ranks job posts by fit, lists skill gaps and writes grounded cover notes, with an offline mode that needs no API key, 33 Jest tests and CI that runs a demo on every push.",
+    technologies: ["TypeScript", "Node.js", "Claude API", "Tool use", "Zod", "Jest", "GitHub Actions"],
+    metrics: ["LLM + deterministic checks", "Never invents experience", "Prompt-injection aware"],
+    links: [{ label: "View code on GitHub", href: "https://github.com/nehaldave/job-match-agent" }]
   },
   {
     title: "SaaS platform modernisation",
